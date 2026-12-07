@@ -1,14 +1,25 @@
+import Image from "next/image";
 import Link from "next/link";
 import { site } from "@/lib/site";
 
-// Gold "JS" mark + name (placeholder until the new logo is picked)
+// JewelSphy logo: monogram crop from the real logo + name
 export function BrandMark({ href = "/" }: { href?: string | null }) {
   const content = (
-    <span className="inline-flex items-center gap-2.5 text-lg font-semibold tracking-tight">
-      <span className="flex h-7 w-7 items-center justify-center rounded-[7px] bg-gold text-[13px] font-bold text-bg">
-        JS
+    <span className="inline-flex items-center gap-3">
+      <span className="relative h-10 w-10 overflow-hidden rounded-full ring-1 ring-gold/40">
+        <Image
+          src="/brand/logo.png"
+          alt=""
+          width={112}
+          height={112}
+          priority
+          className="h-full w-full scale-[1.35] object-cover object-[center_12%]"
+        />
       </span>
-      {site.name}
+      <span className="leading-tight">
+        <span className="block text-lg font-semibold tracking-tight">{site.name}</span>
+        <span className="mono hidden text-[10px] uppercase tracking-[0.2em] text-ink-dim sm:block">Web Solutions</span>
+      </span>
     </span>
   );
 
