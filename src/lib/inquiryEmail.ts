@@ -3,6 +3,7 @@ import { site } from "@/lib/site";
 export type InquiryFields = {
   name: string;
   email: string;
+  company?: string;
   service: string;
   budget: string;
   timeline: string;
@@ -22,9 +23,9 @@ export function buildInquiryEmailHtml(fields: InquiryFields) {
   const rows = [
     ["Client", fields.name],
     ["Email", fields.email],
+    ["Company", fields.company || "Not given"],
     ["Service", fields.service],
-    ["Project size", fields.budget],
-    ["Timeline", fields.timeline],
+    ["Budget", fields.budget],
   ];
 
   return `<!DOCTYPE html>
@@ -124,9 +125,9 @@ export function buildInquiryEmailText(fields: InquiryFields) {
     ``,
     `Client:   ${fields.name}`,
     `Email:    ${fields.email}`,
+    `Company:  ${fields.company || "Not given"}`,
     `Service:  ${fields.service}`,
-    `Size:     ${fields.budget}`,
-    `Timeline: ${fields.timeline}`,
+    `Budget:   ${fields.budget}`,
     ``,
     `PROJECT NOTES`,
     `────────────────────────`,
