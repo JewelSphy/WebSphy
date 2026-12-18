@@ -38,9 +38,10 @@ export const serviceCards = [
 
 /** Pricing cards shown on the site. */
 export const pricingPlans = [
-  { name: "Portfolio", for: "Freelancers, creators, and personal brands", price: "starts around $150", time: "3–5 days", featured: false, items: ["Up to 5 pages", "Contact form", "Mobile-first design", "3 revisions", "Launch-ready handoff"] },
-  { name: "Business", for: "Local services, startups, and growing teams", price: "starts around $4,000", time: "5–7 days", featured: true, items: ["Up to 8 pages", "Lead capture form", "SEO-ready structure", "Analytics setup", "3 revisions"] },
-  { name: "Custom web app", for: "Dashboards, portals, and custom workflows", price: "starts around $8,000", time: "Scoped per project", featured: false, items: ["Custom features", "User and data management", "Dashboard views", "Scalable foundation", "Ongoing support option"] },
+  { name: "Portfolio", for: "Students, creatives, and job seekers", price: "starts around $150", time: "Personal site", featured: false, items: ["Show your work", "Contact form", "Mobile-friendly"] },
+  { name: "Small business", for: "Local shops, new businesses, solo pros", price: "starts around $300", time: "Starter site", featured: true, items: ["Get found online", "Contact form", "Mobile-friendly"] },
+  { name: "Large business", for: "Growing teams and multiple locations", price: "starts around $4,000", time: "Full site", featured: false, items: ["More pages and features", "Forms and integrations", "Built to grow"] },
+  { name: "Enterprise & custom", for: "Larger companies and custom web apps", price: "Custom quote", time: "Scoped together", featured: false, items: ["Custom features", "Dashboards and portals", "Ongoing support"] },
 ];
 
 export const steps = [
