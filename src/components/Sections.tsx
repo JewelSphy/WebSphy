@@ -221,7 +221,7 @@ export function PricingSection({ eyebrow = "03 / Pricing" }: { eyebrow?: string 
       <div className="section-inner">
         <SectionTitle eyebrow={eyebrow} title="Every project gets its own quote." />
         <p className="prose-muted mt-5">Tell me what you need, and I’ll send a quote based on your pages, features, and scope.</p>
-        <div className="mt-12 grid gap-5 md:grid-cols-3">
+        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {pricingPlans.map((plan) => (
             <div
               key={plan.name}
@@ -248,7 +248,7 @@ export function PricingSection({ eyebrow = "03 / Pricing" }: { eyebrow?: string 
           ))}
         </div>
         <p className="mt-7 text-sm text-light-muted">
-          Need a domain, hosting, or business email? Setup is quoted with your project, always registered in your name. Monthly support plans available.
+          Payment plans available. Domain, hosting, and business email can be set up with your project, always in your name.
         </p>
       </div>
     </section>
