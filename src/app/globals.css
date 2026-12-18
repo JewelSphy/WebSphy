@@ -43,153 +43,37 @@
   --font-mono: var(--font-mono);
 }
 
-* {
-  box-sizing: border-box;
-}
+/* Base resets go in a layer so Tailwind color/size classes can override them */
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
 
-body {
-  margin: 0;
-  min-height: 100%;
-  background: var(--bg);
-  color: var(--ink);
-  font-family: var(--font-body), system-ui, sans-serif;
-  -webkit-font-smoothing: antialiased;
-}
+  body {
+    margin: 0;
+    min-height: 100%;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body), system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
 
-::selection {
-  background: var(--gold);
-  color: #000;
-}
+  ::selection {
+    background: var(--gold);
+    color: #000;
+  }
 
-a {
-  color: inherit;
-  text-decoration: none;
-}
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
 
-img {
-  max-width: 100%;
-  display: block;
-}
-
-.font-display {
-  font-family: var(--font-body), system-ui, sans-serif;
-  font-weight: 700;
-  letter-spacing: -0.035em;
-}
-
-.mono {
-  font-family: var(--font-mono), ui-monospace, monospace;
-}
-
-/* Small uppercase label above headings */
-.eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-family: var(--font-mono), ui-monospace, monospace;
-  color: var(--gold);
-  font-size: 0.8rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
-.light .eyebrow {
-  color: var(--gold-deep);
-}
-
-/* Gold bar under headings */
-.accent-bar {
-  width: 64px;
-  height: 4px;
-  background: var(--gold);
-}
-
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  min-height: 3rem;
-  padding: 0.85rem 1.6rem;
-  border-radius: 4px;
-  font-size: 0.95rem;
-  font-weight: 700;
-  transition: transform 200ms ease, background 200ms ease, color 200ms ease, border-color 200ms ease;
-}
-
-.btn:hover {
-  transform: translateY(-1px);
-}
-
-.btn-primary {
-  background: var(--gold);
-  color: #0a0a0b;
-}
-
-.btn-ghost {
-  border: 1px solid var(--ink);
-  color: var(--ink);
-  background: transparent;
-}
-
-.btn-ghost:hover {
-  background: var(--ink);
-  color: var(--bg);
-}
-
-/* Solid black button for light sections */
-.btn-dark {
-  background: var(--light-ink);
-  color: var(--white);
-}
-
-.btn-dark:hover {
-  background: #000;
-}
-
-.section {
-  padding: 6rem 1.25rem;
-}
-
-@media (min-width: 768px) {
-  .section {
-    padding: 7rem 2rem;
+  img {
+    max-width: 100%;
+    display: block;
   }
 }
 
-.section-inner {
-  width: min(1200px, 100%);
-  margin-inline: auto;
-}
-
-.section-narrow {
-  width: min(760px, 100%);
-  margin-inline: auto;
-}
-
-.light {
-  background: var(--light);
-  color: var(--light-ink);
-}
-
-.prose-muted {
-  color: var(--ink-muted);
-  line-height: 1.65;
-  font-size: 1.05rem;
-}
-
-.light .prose-muted {
-  color: var(--light-muted);
-}
-
-.grid-bg {
-  background-image:
-    linear-gradient(#17171a 1px, transparent 1px),
-    linear-gradient(90deg, #17171a 1px, transparent 1px);
-  background-size: 48px 48px;
-}
-
-/* Floating tiles in the hero */
 @keyframes bob {
   0%,
   100% {
@@ -200,11 +84,6 @@ img {
   }
 }
 
-.float {
-  animation: bob 5s ease-in-out infinite;
-}
-
-/* Gold tech ticker */
 @keyframes slide {
   from {
     transform: translateX(0);
@@ -212,36 +91,6 @@ img {
   to {
     transform: translateX(-50%);
   }
-}
-
-.ticker {
-  animation: slide 30s linear infinite;
-}
-
-/* Cards lift on hover */
-.lift {
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
-}
-
-.lift:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.18);
-}
-
-.fade-up {
-  animation: fadeUp 0.8s ease both;
-}
-
-.fade-up-delay-1 {
-  animation-delay: 0.1s;
-}
-
-.fade-up-delay-2 {
-  animation-delay: 0.2s;
-}
-
-.fade-up-delay-3 {
-  animation-delay: 0.3s;
 }
 
 @keyframes fadeUp {
@@ -255,60 +104,223 @@ img {
   }
 }
 
-/* Old decorative classes from the previous design, kept harmless */
-.sparkle,
-.float-soft {
-  display: inline-block;
-}
+/* Shared classes; Tailwind utilities still win over these */
+@layer components {
+  .font-display {
+    font-family: var(--font-body), system-ui, sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.035em;
+  }
 
-.gold-rule {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  color: var(--gold);
-}
+  .mono {
+    font-family: var(--font-mono), ui-monospace, monospace;
+  }
 
-.hero-grid {
-  background-image:
-    linear-gradient(#17171a 1px, transparent 1px),
-    linear-gradient(90deg, #17171a 1px, transparent 1px);
-  background-size: 48px 48px;
-}
+  /* Small uppercase label above headings */
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--font-mono), ui-monospace, monospace;
+    color: var(--gold);
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
 
-.input,
-.textarea,
-.select {
-  width: 100%;
-  min-height: 48px;
-  border: 1px solid var(--line-strong);
-  background: var(--bg);
-  color: var(--ink);
-  border-radius: 4px;
-  padding: 0.75rem 0.9rem;
-  font: inherit;
-  font-size: 0.95rem;
-  outline: none;
-  transition: border-color 180ms ease, box-shadow 180ms ease;
-}
+  .light .eyebrow {
+    color: var(--gold-deep);
+  }
 
-.input:focus,
-.textarea:focus,
-.select:focus {
-  border-color: var(--gold);
-  box-shadow: 0 0 0 3px var(--gold-soft);
-}
+  /* Gold bar under headings */
+  .accent-bar {
+    width: 64px;
+    height: 4px;
+    background: var(--gold);
+  }
 
-.textarea {
-  min-height: 140px;
-  resize: vertical;
-}
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 3rem;
+    padding: 0.85rem 1.6rem;
+    border-radius: 4px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    transition: transform 200ms ease, background 200ms ease, color 200ms ease, border-color 200ms ease;
+  }
 
-.label {
-  display: block;
-  margin-bottom: 0.5rem;
-  color: var(--ink-muted);
-  font-size: 0.82rem;
-  font-weight: 500;
+  .btn:hover {
+    transform: translateY(-1px);
+  }
+
+  .btn-primary {
+    background: var(--gold);
+    color: #0a0a0b;
+  }
+
+  .btn-ghost {
+    border: 1px solid var(--ink);
+    color: var(--ink);
+    background: transparent;
+  }
+
+  .btn-ghost:hover {
+    background: var(--ink);
+    color: var(--bg);
+  }
+
+  /* Solid black button for light sections */
+  .btn-dark {
+    background: var(--light-ink);
+    color: var(--white);
+  }
+
+  .btn-dark:hover {
+    background: #000;
+  }
+
+  .section {
+    padding: 6rem 1.25rem;
+  }
+
+  @media (min-width: 768px) {
+    .section {
+      padding: 7rem 2rem;
+    }
+  }
+
+  .section-inner {
+    width: min(1200px, 100%);
+    margin-inline: auto;
+  }
+
+  .section-narrow {
+    width: min(760px, 100%);
+    margin-inline: auto;
+  }
+
+  .light {
+    background: var(--light);
+    color: var(--light-ink);
+  }
+
+  .prose-muted {
+    color: var(--ink-muted);
+    line-height: 1.65;
+    font-size: 1.05rem;
+  }
+
+  .light .prose-muted {
+    color: var(--light-muted);
+  }
+
+  .grid-bg {
+    background-image:
+      linear-gradient(#17171a 1px, transparent 1px),
+      linear-gradient(90deg, #17171a 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+
+  /* Floating tiles in the hero */
+
+
+  .float {
+    animation: bob 5s ease-in-out infinite;
+  }
+
+  /* Gold tech ticker */
+
+
+  .ticker {
+    animation: slide 30s linear infinite;
+  }
+
+  /* Cards lift on hover */
+  .lift {
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .lift:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.18);
+  }
+
+  .fade-up {
+    animation: fadeUp 0.8s ease both;
+  }
+
+  .fade-up-delay-1 {
+    animation-delay: 0.1s;
+  }
+
+  .fade-up-delay-2 {
+    animation-delay: 0.2s;
+  }
+
+  .fade-up-delay-3 {
+    animation-delay: 0.3s;
+  }
+
+
+
+  /* Old decorative classes from the previous design, kept harmless */
+  .sparkle,
+  .float-soft {
+    display: inline-block;
+  }
+
+  .gold-rule {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: var(--gold);
+  }
+
+  .hero-grid {
+    background-image:
+      linear-gradient(#17171a 1px, transparent 1px),
+      linear-gradient(90deg, #17171a 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+
+  .input,
+  .textarea,
+  .select {
+    width: 100%;
+    min-height: 48px;
+    border: 1px solid var(--line-strong);
+    background: var(--bg);
+    color: var(--ink);
+    border-radius: 4px;
+    padding: 0.75rem 0.9rem;
+    font: inherit;
+    font-size: 0.95rem;
+    outline: none;
+    transition: border-color 180ms ease, box-shadow 180ms ease;
+  }
+
+  .input:focus,
+  .textarea:focus,
+  .select:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px var(--gold-soft);
+  }
+
+  .textarea {
+    min-height: 140px;
+    resize: vertical;
+  }
+
+  .label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: var(--ink-muted);
+    font-size: 0.82rem;
+    font-weight: 500;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
