@@ -15,6 +15,7 @@ type ContactBody = {
   message?: string;
   submittedFrom?: string;
   company?: string;
+  website?: string; // hidden spam trap
 };
 
 function validate(body: ContactBody) {
@@ -23,17 +24,18 @@ function validate(body: ContactBody) {
   const service = String(body.service || "").trim() || "General";
   const budget = String(body.budget || "").trim() || "Not specified";
   const timeline = String(body.timeline || "").trim() || "Not specified";
+  const company = String(body.company || "").trim() || "Not given";
   const message = String(body.message || "").trim();
   const submittedFrom = String(body.submittedFrom || "").trim();
 
   if (!name || !email || !message) {
-    return { error: "Name, email, and project notes are required." } as const;
+    return { error: "Name, email, and project details are required." } as const;
   }
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     return { error: "Enter a valid email address." } as const;
   }
 
-  return { name, email, service, budget, timeline, message, submittedFrom } as const;
+  return { name, email, company, service, budget, timeline, message, submittedFrom } as const;
 }
 
 async function sendWithResend(
@@ -71,7 +73,8 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Invalid request." }, { status: 400 });
   }
 
-  if (body.company) {
+  // Bot filled the hidden field: act like it worked
+  if (body.website) {
     return NextResponse.json({ ok: true });
   }
 

@@ -9,22 +9,46 @@ export const site = {
   introNote: "Custom quotes · Limited spots available",
   phone: "754-269-6238",
   phoneHref: "tel:7542696238",
-  email: "jewelsphy@gmail.com",
-  emailHref: "mailto:jewelsphy@gmail.com",
+  email: "websolutions@jewelsphy.com",
+  emailHref: "mailto:websolutions@jewelsphy.com",
   linkedin: "https://linkedin.com/in/jewelsphy",
   github: "https://github.com/JewelSphy",
-  footerLine: "Small team. Big impact. Your vision. Our code.",
+  footerLine: "Clean code. Fast replies. Sites that ship on time.",
+  cert: "AWS Certified Cloud Practitioner",
   // Web3Forms documents this as a public key (safe in client code)
   web3formsAccessKey: "f1e7fc17-32bc-4fcc-a88b-3fd6edab945a",
 } as const;
 
 export const navLinks = [
-  { href: "/services", label: "Services" },
   { href: "/work", label: "Work" },
-  { href: "/pricing", label: "Packages" },
+  { href: "/services", label: "Services" },
+  { href: "/pricing", label: "Pricing" },
   { href: "/about", label: "About" },
-  { href: "/contact", label: "Contact" },
 ] as const;
+
+/** Cards for the services carousel. icon = SVG path. */
+export const serviceCards = [
+  { name: "Landing pages", time: "3–5 days", icon: "M7 2h10v20H7zM11 18h2", body: "One focused page for an offer, launch, or waitlist. Built to get signups, leads, or bookings." },
+  { name: "Business websites", time: "5–7 days", icon: "M3 5h18v11H3zM1 20h22", body: "Multi-page sites with service pages, contact forms, and SEO basics from day one." },
+  { name: "Redesigns", time: "4–10 days", icon: "M3 12a9 9 0 0 1 15-6.7L21 8M21 3v5h-5M21 12a9 9 0 0 1-15 6.7L3 16M3 21v-5h5", body: "Keep what works, fix what doesn’t. Better mobile, speed, and a clearer path to contact you." },
+  { name: "Booking & payments", time: "2–5 days", icon: "M4 5h16v16H4zM4 10h16M9 3v4M15 3v4", body: "Cal.com scheduling, Stripe payment links, and lead forms wired into your site." },
+  { name: "Custom web apps", time: "Scoped", icon: "M4 20V10M10 20V4M16 20v-7M22 20H2", body: "Dashboards, client portals, and internal tools built around how you work." },
+  { name: "Support & updates", time: "Monthly", icon: "M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z", body: "Content edits, updates, and uptime checks so small changes stay small." },
+];
+
+/** Pricing cards shown on the site. */
+export const pricingPlans = [
+  { name: "Portfolio", for: "Freelancers, creators, and personal brands", price: "starts around $150", time: "3–5 days", featured: false, items: ["Up to 5 pages", "Contact form", "Mobile-first design", "3 revisions", "Launch-ready handoff"] },
+  { name: "Business", for: "Local services, startups, and growing teams", price: "starts around $4,000", time: "5–7 days", featured: true, items: ["Up to 8 pages", "Lead capture form", "SEO-ready structure", "Analytics setup", "3 revisions"] },
+  { name: "Custom web app", for: "Dashboards, portals, and custom workflows", price: "starts around $8,000", time: "Scoped per project", featured: false, items: ["Custom features", "User and data management", "Dashboard views", "Scalable foundation", "Ongoing support option"] },
+];
+
+export const steps = [
+  { n: "01", t: "Discovery call", d: "A quick call to learn your business, goals, and what the site needs to do." },
+  { n: "02", t: "Design", d: "You see the layout and look before any code. Revisions happen here." },
+  { n: "03", t: "Build", d: "Clean, fast code with check-ins along the way. No radio silence." },
+  { n: "04", t: "Launch", d: "Domain, hosting, and analytics set up. Then support if you want it." },
+];
 
 export const packages = [
   {

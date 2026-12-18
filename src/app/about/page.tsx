@@ -1,86 +1,58 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { CTA } from "@/components/CTA";
+import Image from "next/image";
+import { PageHeader, ProcessSection } from "@/components/Sections";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "About",
-  description: `About ${site.fullName} — clean, modern, purposeful web work for startups and growing brands.`,
+  description: `About ${site.fullName}. You work directly with the developer, ${site.cert}.`,
 };
 
 export default function AboutPage() {
   return (
     <>
-      <section className="section relative overflow-hidden pb-8 pt-16 md:pt-24">
-        <div
-          aria-hidden
-          className="pointer-events-none absolute -right-20 top-10 font-display text-[12rem] leading-none text-gold/[0.05]"
-        >
-          JS
-        </div>
-        <div className="section-inner relative max-w-3xl">
-          <p className="eyebrow">
-            <span className="sparkle" aria-hidden>
-              ✦
-            </span>
-            About
-          </p>
-          <h1 className="font-display mt-4 text-4xl text-ink md:text-6xl">
-            A growing studio for{" "}
-            <span className="text-gold-bright">clean digital work</span>
-          </h1>
-          <div className="gold-rule my-7 max-w-sm">
-            <span className="px-2 text-[0.7rem] uppercase tracking-[0.28em] text-gold">
-              {site.tagline}
-            </span>
-          </div>
-          <p className="prose-muted text-lg">{site.positioning}</p>
-          <p className="prose-muted mt-4">
-            Founded by {site.owner}, JewelSphy is building toward a full team — designers,
-            developers, and collaborators who care about craft. Today the focus is shipping
-            conversion-minded websites, redesigns, and lightweight systems for startups and
-            service businesses. Designed with intention. Built with care.
-          </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Link href="/contact" className="btn btn-primary">
-              Work with us
-            </Link>
-            <Link href="/process" className="btn btn-ghost">
-              See the process
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      <section className="section border-y border-line">
-        <div className="section-inner grid gap-8 md:grid-cols-3">
-          {[
-            {
-              title: "Startup-friendly",
-              body: "Clear packages and custom quotes that help early-stage teams launch without boutique agency bloat.",
-            },
-            {
-              title: "Modern stack",
-              body: "Next.js, Tailwind, Cloudflare, WordPress when content editing matters, plus Cal.com and Stripe for bookings and payments.",
-            },
-            {
-              title: "Growing with you",
-              body: "A small team mentality with room to scale — clear communication, honest timelines, and ownership that stays with the client.",
-            },
-          ].map((item) => (
-            <div key={item.title} className="rounded-2xl border border-line bg-bg-elevated/40 p-6">
-              <h2 className="font-display text-2xl text-gold-bright">{item.title}</h2>
-              <p className="mt-3 text-ink-muted">{item.body}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <CTA
-        title="Let’s build something together."
-        body="Have a project in mind? Share your goals — we’ll recommend a package that fits where you are now."
-        primaryLabel="Start a project"
+      <PageHeader
+        eyebrow="About"
+        title="You work directly with the developer."
+        sub={`${site.fullName} is run by ${site.owner}. No handoffs, no account managers. The person on your first call is the person writing your code.`}
       />
+
+      <section className="light section">
+        <div className="section-inner grid gap-5 md:grid-cols-3">
+          <div className="relative h-[380px] overflow-hidden rounded-md md:col-span-3">
+            <Image
+              src="/photos/laptop-outdoor.jpg"
+              alt="Laptop open on a table outdoors, showing a website"
+              fill
+              sizes="(min-width: 1200px) 1200px, 100vw"
+              className="object-cover object-[center_42%]"
+            />
+          </div>
+
+          <div className="lift flex flex-col gap-3.5 rounded-md bg-light-ink p-8 text-ink">
+            <span className="flex h-12 w-12 items-center justify-center rounded-full bg-gold text-bg">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M20 6 9 17l-5-5" />
+              </svg>
+            </span>
+            <p className="mono text-xs uppercase tracking-widest text-gold">Certified</p>
+            <h3 className="text-2xl font-bold tracking-tight">{site.cert}</h3>
+            <p className="leading-relaxed text-ink-muted">Your site is set up on cloud hosting the right way: secure, fast, and built to grow.</p>
+          </div>
+
+          <div className="lift flex flex-col gap-3 rounded-md border border-light-line bg-white p-8">
+            <h3 className="text-xl font-bold">Modern stack</h3>
+            <p className="leading-relaxed text-light-muted">Next.js, React, TypeScript, and Tailwind, deployed on AWS or Vercel. Cal.com and Stripe for bookings and payments.</p>
+          </div>
+
+          <div className="lift flex flex-col gap-3 rounded-md border border-light-line bg-white p-8">
+            <h3 className="text-xl font-bold">Yours to keep</h3>
+            <p className="leading-relaxed text-light-muted">Domain, hosting, and code stay in your name. Clear timelines and honest quotes.</p>
+          </div>
+        </div>
+      </section>
+
+      <ProcessSection eyebrow="Process" />
     </>
   );
 }
