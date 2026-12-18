@@ -139,10 +139,11 @@ export function ContactForm() {
       </div>
       <div>
         <label className="label" htmlFor="service">What do you need?</label>
-        <select id="service" name="service" className="select" defaultValue="Business website">
+        <select id="service" name="service" className="select" defaultValue="Small business website">
           <option>Portfolio website</option>
-          <option>Business website</option>
-          <option>Custom web app</option>
+          <option>Small business website</option>
+          <option>Large business website</option>
+          <option>Enterprise or custom web app</option>
           <option>Redesign</option>
           <option>Booking &amp; payments</option>
           <option>Not sure yet</option>
@@ -151,10 +152,11 @@ export function ContactForm() {
       <div>
         <label className="label" htmlFor="budget">Budget</label>
         <select id="budget" name="budget" className="select" defaultValue="Not sure yet">
-          <option>Under $1,000</option>
+          <option>Under $300</option>
+          <option>$300 – $1,000</option>
           <option>$1,000 – $4,000</option>
-          <option>$4,000 – $8,000</option>
-          <option>$8,000+</option>
+          <option>$4,000 – $10,000</option>
+          <option>$10,000+</option>
           <option>Not sure yet</option>
         </select>
       </div>
