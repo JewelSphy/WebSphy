@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ContactForm } from "@/components/ContactForm";
+import { UpkeepLevels } from "@/components/UpkeepLevels";
 import { pricingPlans, site, steps } from "@/lib/site";
 
 const techList = ["Next.js", "React", "TypeScript", "Tailwind CSS", "AWS", "Vercel", "Stripe", "Cal.com", "Resend", "SEO"];
@@ -247,8 +248,9 @@ export function PricingSection({ eyebrow = "03 / Pricing" }: { eyebrow?: string 
             </div>
           ))}
         </div>
+        <UpkeepLevels />
         <p className="mt-7 text-sm text-light-muted">
-          Payment plans available. Domain, hosting, and business email can be set up with your project, always in your name.
+          Payment plans available. Your domain and business email are set up in your name, and hosting comes with every monthly plan.
         </p>
       </div>
     </section>

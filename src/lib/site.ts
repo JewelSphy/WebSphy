@@ -44,6 +44,17 @@ export const pricingPlans = [
   { name: "Enterprise & custom", for: "Larger companies and custom web apps", price: "Custom quote", time: "Scoped together", featured: false, items: ["Custom features", "Dashboards and portals", "Ongoing support"] },
 ];
 
+/** Monthly upkeep plans (hosting included). about = text in the "What's this?" dropdown. */
+export const upkeepLevels = [
+  { name: "Starter", for: "Portfolios", price: "from $5/month", featured: false, items: ["Hosting included", "Security updates"], about: "For a personal portfolio, resume site, or artist page. I keep it online and secure. Edits are quoted separately." },
+  { name: "Basic", for: "Small business info sites", price: "from $25/month", featured: false, items: ["Hosting included", "Small text and photo edits"], about: "For a business site that rarely changes: about, services, hours, and contact. Covers small edits like new hours, prices, or a new photo." },
+  { name: "Store", for: "Small online stores", price: "from $75/month", featured: false, items: ["Everything in Basic", "Product and payment upkeep"], about: "For a small shop that sells online. I keep products, prices, checkout, and payments working, plus everything in Basic." },
+  { name: "Plus", for: "Sites that change often", price: "from $100/month", featured: true, items: ["Everything in Store", "More edits each month"], about: "For small businesses that update a lot: restaurants changing menus and specials, salons with online booking, gyms with class schedules, contractors adding new job photos." },
+  { name: "Business", for: "Large business", price: "from $150/month", featured: false, items: ["Everything in Plus", "Faster replies + monthly check-in"], about: "For companies with a team or several locations. More edits each month, faster replies, and a monthly check-in to plan updates." },
+  { name: "Pro", for: "Busy sites and big stores", price: "from $300/month", featured: false, items: ["Everything in Business", "Priority support + uptime monitoring"], about: "For sites with lots of visitors or products. Your requests go first, and I watch the site around the clock so problems get fixed fast." },
+  { name: "Enterprise", for: "Big companies and custom apps", price: "Custom quote", featured: false, items: ["Hosting included", "Dedicated support"], about: "For big companies and custom web apps like dashboards or client portals. Support is planned around your team and systems." },
+];
+
 export const steps = [
   { n: "01", t: "Discovery call", d: "A quick call to learn your business, goals, and what the site needs to do." },
   { n: "02", t: "Design", d: "You see the layout and look before any code. Revisions happen here." },

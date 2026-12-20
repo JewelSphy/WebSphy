@@ -47,7 +47,7 @@ export default function AboutPage() {
 
           <div className="lift flex flex-col gap-3 rounded-md border border-light-line bg-white p-8">
             <h3 className="text-xl font-bold">Yours to keep</h3>
-            <p className="leading-relaxed text-light-muted">Domain, hosting, and code stay in your name. Clear timelines and honest quotes.</p>
+            <p className="leading-relaxed text-light-muted">Your domain and code belong to you. Hosting is included in the monthly plans, and if you ever leave, I’ll help you move your site.</p>
           </div>
         </div>
       </section>
